@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Sher Ali</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 30px;
+    width: 350px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #00e6e6;
+    object-fit: cover;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+h2 {
+    margin: 15px 0 5px;
+}
+
+p {
+    font-size: 14px;
+    color: #ddd;
+}
+
+.btn {
+    display: block;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.save {
+    background: #00e6e6;
+    color: black;
+}
+
+.whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.map {
+    background: #ff9800;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="PHOTO copy.png" class="profile-img">
+    <h2>Mohammad Sher Ali</h2>
+    <p>MSG ONLINE SERVICES</p>
+
+    <p>📞 7624948876</p>
+    <p>✉️ onlineservices.msg@gmail.com</p>
+    <p>Davanagere, Karnataka</p>
+
+    <a class="btn whatsapp" href="https://wa.me/917624948876" target="_blank">💬 WhatsApp Chat</a>
+    <a class="btn map" href="https://maps.app.goo.gl/h3UXBinnmWgcw6Za9" target="_blank">📍 View Location</a>
+</div>
+
+<script>
+function autoDownloadContact() {
+    const vCardData = `
+BEGIN:VCARD
+VERSION:3.0
+FN:Mohammad Sher Ali
+ORG:MSG ONLINE SERVICES
+TEL:7624948876
+EMAIL:onlineservices.msg@gmail.com
+ADR:Shop No. 752, Auliya Masjid Road, Beside KGN Clinic, S S Mallikarjuna Nagara B Block, Davanagere-577001
+GEO:14.49066251947918,75.92066485830424
+END:VCARD
+`;
+
+    const blob = new Blob([vCardData], { type: 'text/vcard' });
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "Mohammad_Sher_Ali.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+// Auto trigger on page load
+window.onload = function() {
+    setTimeout(autoDownloadContact, 800);
+};
+</script>
+
+</body>
+</html>
